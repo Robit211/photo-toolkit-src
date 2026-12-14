@@ -1,0 +1,25 @@
+﻿# 构建产物
+dist/
+*.zip
+
+# 运行期缓存与日志（照片库内生成，不要入库）
+_缓存/
+*.log
+selftest.txt
+导入日志.csv
+
+# 编辑器 / 系统
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*~
+
+# .NET 构建产物
+bin/
+obj/

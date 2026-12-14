@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 二次元主题：樱花粉 → 淡紫渐变底，半透明白卡片，樱粉强调色 -->
+    <LinearGradientBrush x:Key="PageBrush" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#FFE4F1" Offset="0"/>
+        <GradientStop Color="#FBD9EE" Offset="0.42"/>
+        <GradientStop Color="#DED2FF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="PanelBrush" Color="#F7FFFFFF"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#EBD0E4"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#E8569B"/>
+    <SolidColorBrush x:Key="TileBgBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="TileBorderBrush" Color="#F3D5E9"/>
+    <SolidColorBrush x:Key="StarBrush" Color="#F5A623"/>
+    <SolidColorBrush x:Key="PreviewBgBrush" Color="#2A2233"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#4A3B52"/>
+    <SolidColorBrush x:Key="SubTextBrush" Color="#8A7B93"/>
+    <SolidColorBrush x:Key="FaintTextBrush" Color="#B3A7BC"/>
+    <SolidColorBrush x:Key="TagForegroundBrush" Color="#FFFFFF"/>
+
+</ResourceDictionary>

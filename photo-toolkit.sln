@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6733E861-12C5-4622-B8DB-A85357B5F380}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhotoToolkit.Core", "src\PhotoToolkit.Core\PhotoToolkit.Core.csproj", "{504B3128-5CCD-48D3-89EB-BACDA304682F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhotoManager.Wpf", "src\PhotoManager.Wpf\PhotoManager.Wpf.csproj", "{3A3D2242-8DCF-474C-BDB3-73D2A9F1F480}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{54B385E4-3F11-42AE-8832-065684EE7D57}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhotoToolkit.Core.Tests", "tests\PhotoToolkit.Core.Tests\PhotoToolkit.Core.Tests.csproj", "{2164B6FB-F77D-417B-81F5-E671BBD25321}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{504B3128-5CCD-48D3-89EB-BACDA304682F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{504B3128-5CCD-48D3-89EB-BACDA304682F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{504B3128-5CCD-48D3-89EB-BACDA304682F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{504B3128-5CCD-48D3-89EB-BACDA304682F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A3D2242-8DCF-474C-BDB3-73D2A9F1F480}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A3D2242-8DCF-474C-BDB3-73D2A9F1F480}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A3D2242-8DCF-474C-BDB3-73D2A9F1F480}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A3D2242-8DCF-474C-BDB3-73D2A9F1F480}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2164B6FB-F77D-417B-81F5-E671BBD25321}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2164B6FB-F77D-417B-81F5-E671BBD25321}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2164B6FB-F77D-417B-81F5-E671BBD25321}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2164B6FB-F77D-417B-81F5-E671BBD25321}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{504B3128-5CCD-48D3-89EB-BACDA304682F} = {6733E861-12C5-4622-B8DB-A85357B5F380}
+		{3A3D2242-8DCF-474C-BDB3-73D2A9F1F480} = {6733E861-12C5-4622-B8DB-A85357B5F380}
+		{2164B6FB-F77D-417B-81F5-E671BBD25321} = {54B385E4-3F11-42AE-8832-065684EE7D57}
+	EndGlobalSection
+EndGlobal

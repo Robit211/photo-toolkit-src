@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      TESTINGPLATFORM_TELEMETRY_OPTOUT: 1
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 还原
+        run: dotnet restore photo-toolkit.sln
+
+      - name: 构建 Core
+        run: dotnet build src/PhotoToolkit.Core/PhotoToolkit.Core.csproj -c Release --no-restore
+
+      - name: 构建管理器
+        run: dotnet build src/PhotoManager.Wpf/PhotoManager.Wpf.csproj -c Release --no-restore
+
+      - name: 构建测试
+        run: dotnet build tests/PhotoToolkit.Core.Tests/PhotoToolkit.Core.Tests.csproj -c Release --no-restore
+
+      - name: 跑单元测试
+        run: dotnet run --project tests/PhotoToolkit.Core.Tests/PhotoToolkit.Core.Tests.csproj -c Release --no-build

@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  照片管理器 安装包定义（WiX v5，v4 语法）
+  构建： wix build installer\Package.wxs -o dist\照片管理器-安装包.msi -arch x64
+  说明：
+    - 默认按用户安装到 %LOCALAPPDATA%\照片管理器，不需要管理员权限
+    - 安装目录可用 INSTALLFOLDER 属性覆盖（便于测试）
+-->
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package Name="照片管理器"
+           Manufacturer="PhotoToolkit"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="8C3F7A21-5D64-4E0B-9B7E-2A6C51D3F7A9"
+           Scope="perUser"
+           Compressed="yes"
+           Language="2052">
+
+    <MajorUpgrade DowngradeErrorMessage="已安装更新的版本，请先卸载。" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- 程序文件：默认安装到 %LOCALAPPDATA%\照片管理器 -->
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="照片管理器" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="照片管理器" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <!-- 自动收集发布目录下的所有文件 -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.DistDir)\**" />
+    </ComponentGroup>
+
+    <!-- 开始菜单快捷方式 -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="B2E4C1D8-3A57-4F62-8D19-6C7A0E5B4F31">
+        <Shortcut Id="AppShortcut"
+                  Name="照片管理器"
+                  Description="浏览、评分、整理照片"
+                  Target="[INSTALLFOLDER]PhotoManager.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RemoveFolder Id="RemoveStartMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\PhotoToolkit\PhotoManager"
+                       Name="installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <!-- 桌面快捷方式 -->
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="D7A9E3B4-6C15-4D8E-A2F0-9B4C7E1D5A62">
+        <Shortcut Id="DesktopAppShortcut"
+                  Name="照片管理器"
+                  Description="浏览、评分、整理照片"
+                  Target="[INSTALLFOLDER]PhotoManager.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\PhotoToolkit\PhotoManager"
+                       Name="desktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Icon Id="AppIcon" SourceFile="$(var.IconFile)" />
+
+  </Package>
+</Wix>

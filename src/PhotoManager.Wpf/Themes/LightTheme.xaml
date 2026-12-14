@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 默认浅色主题 -->
+    <SolidColorBrush x:Key="PageBrush" Color="#F4F4F4"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#E2E2E2"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#2E75B6"/>
+    <SolidColorBrush x:Key="TileBgBrush" Color="#FAFAFA"/>
+    <SolidColorBrush x:Key="TileBorderBrush" Color="#DCDCDC"/>
+    <SolidColorBrush x:Key="StarBrush" Color="#DAA520"/>
+    <SolidColorBrush x:Key="PreviewBgBrush" Color="#2B2B2B"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#333333"/>
+    <SolidColorBrush x:Key="SubTextBrush" Color="#666666"/>
+    <SolidColorBrush x:Key="FaintTextBrush" Color="#999999"/>
+    <SolidColorBrush x:Key="TagForegroundBrush" Color="#FFFFFF"/>
+
+</ResourceDictionary>
